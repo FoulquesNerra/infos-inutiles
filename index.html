@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Infos Inutiles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: office du tourisme très sérieux qui ne donne que des infos sans intérêt
+IDEA: le panneau « i » d'information, débordant de post-it inutiles
+PICTURE: un grand panneau bleu « i » couvert de post-it jaunes
+COLOUR and TYPE: bleu panneau #0b4dbf, blanc, jaune post-it #ffd84d ; Archivo Black + Archivo
+LAYOUT: nav complète, une rubrique à la fois (routage #), bouton « encore une » partout
+*/
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1420);--soft:light-dark(#eef3fc,#161d2d);--ink:light-dark(#10151f,#eef1f6);--mute:light-dark(#5b6475,#9aa4b6);--line:light-dark(#dde3ee,#283248);--blue:#0b4dbf;--post:#ffd84d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.logo{font-family:"Archivo Black",Archivo,sans-serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(24px,3.4vw,32px)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:16px;padding:12px max(5vw,16px);max-width:1240px;margin:0 auto;flex-wrap:wrap}
+.logo{font-size:20px;display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink)}
+.logo i{width:26px;height:26px;border-radius:5px;background:var(--blue);color:#fff;font:400 18px/26px "Archivo Black";text-align:center;font-style:normal}
+nav{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+nav a{flex:none;padding:10px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center}
+nav a:hover{background:var(--soft)}
+nav a[aria-current]{background:var(--blue);color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--post);outline-offset:2px}
+.hero{background:var(--blue);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p.lead{font-size:18px;opacity:.85;max-width:36ch;margin:16px 0 0}
+.fig{position:relative;min-height:360px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font:600 16px Archivo,sans-serif;cursor:pointer;text-decoration:none}
+.hero .btn{background:var(--post);border-color:var(--post);color:#10151f}
+.rand{margin-top:24px;background:#fff;color:#10151f;border-radius:12px;padding:16px 18px;max-width:46ch;min-height:84px;box-shadow:0 10px 30px -18px #000a}
+.rand small{display:block;color:#5b6475;font-size:13px;margin-bottom:4px}
+.rand p{margin:0 0 12px;font-weight:600}
+.big{display:flex;gap:12px;align-items:baseline;margin-top:20px;flex-wrap:wrap}
+.big b{font:400 clamp(40px,7vw,64px)/1 "Archivo Black"}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.head p{color:var(--mute);margin:8px 0 0}
+.count{font-size:14px;background:var(--post);color:#10151f;padding:4px 10px;border-radius:99px;font-weight:600;white-space:nowrap}
+.notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.note{background:var(--post);color:#10151f;padding:18px 16px 20px;border-radius:3px;box-shadow:0 8px 18px -12px #0008;font-weight:600;line-height:1.4}
+.note:nth-child(3n){transform:rotate(-1.2deg)}.note:nth-child(4n){transform:rotate(1deg)}
+.note span{display:block;font-weight:400;font-size:13px;opacity:.7;margin-bottom:6px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.tools input{flex:1 1 240px;font:16px Archivo,sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:18px;scrollbar-width:thin}
+.chips button{flex:none;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px Archivo,sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.note em{font-style:normal;float:right;font-size:12px;opacity:.6}
+.more{display:flex;justify-content:center;margin-top:24px}.btn.ghost{background:transparent;color:var(--ink)}
+.empty{color:var(--mute);padding:30px 0}
+.feed{list-style:none;padding:0;margin:0;max-width:760px}
+.feed li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.feed time{font:400 20px "Archivo Black";color:var(--blue);white-space:nowrap}
+:root[data-theme=dark] .feed time{color:#7fa7ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .feed time{color:#7fa7ff}}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.stat{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--soft)}
+.stat b{display:block;font:400 clamp(28px,4vw,40px)/1.1 "Archivo Black";font-variant-numeric:tabular-nums}
+.stat span{color:var(--mute);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--bg)}
+.card h3{margin:0 0 4px;font-size:19px}
+.card .role{color:var(--mute);font-size:14px;margin-bottom:10px}
+.card ul{margin:0;padding-left:18px}.card li{margin:4px 0}
+.price{font:400 22px "Archivo Black";white-space:nowrap;margin-top:10px}
+.card.hs{position:relative;border-style:dashed}
+.tag{display:inline-block;background:#e0262c;color:#fff;font:600 12px Archivo,sans-serif;padding:3px 8px;border-radius:99px;margin-bottom:8px}
+.buy{margin-top:12px;width:100%;justify-content:center}
+.buymsg{min-height:2.8em;margin:10px 0 0;font-size:14px;font-weight:600;color:#e0262c}
+.cart{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:12px 16px;margin-bottom:20px;font-weight:600}
+.cart span{color:var(--mute);font-weight:400}
+details{border-bottom:1px solid var(--line);padding:14px 0;max-width:760px}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+details p{color:var(--mute);margin:8px 0 0}
+footer{border-top:1px solid var(--line);background:var(--soft)}
+.fcols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.fcols b{display:block;margin-bottom:6px}.fcols span{color:var(--mute);font-size:14px}
+.small{font-size:13px;color:var(--mute);margin-top:28px}
+section[hidden]{display:none}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.fig{min-height:280px}.fcols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:no-preference){.rand p{animation:pop .35s ease}@keyframes pop{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <a class="logo" href="#accueil"><i>i</i>Infos Inutiles</a>
+  <nav id="nav"></nav>
+</div></header>
+
+<main>
+<section id="accueil">
+  <div class="band hero"><div>
+    <h1>Toute l'information dont vous n'aviez pas besoin.</h1>
+    <p class="lead">Des centaines d'infos vérifiées, classées, et rigoureusement sans intérêt. Bonne lecture.</p>
+    <div class="big"><b id="total">0</b><span>infos inutiles sur ce site</span></div>
+    <div class="rand" aria-live="polite"><small>Info inutile au hasard</small><p id="rnd"></p><button class="btn" id="again">Encore une</button></div>
+  </div>
+  <div class="fig"><svg id="scene" viewBox="0 0 600 440" preserveAspectRatio="xMidYMid meet" aria-label="Panneau d'information couvert de post-it"></svg></div>
+  </div>
+</section>
+
+<section id="saviez" hidden><div class="band"><div class="in">
+  <div class="head"><div><h2>Le saviez-vous ?</h2><p>Probablement, oui. 500 fois.</p></div><span class="count" id="c-saviez"></span></div>
+  <div class="tools"><input id="sq" type="search" placeholder="Chercher une info inutile (ex. : chat, lundi, 7)…" aria-label="Chercher une info"></div>
+  <div class="chips" id="chips"></div>
+  <div class="notes" id="l-saviez"></div>
+  <div class="more"><button class="btn ghost" id="more">Afficher plus</button></div>
+</div></div></section>
+
+<section id="actualites" hidden><div class="band"><div class="in">
+  <div class="head"><div><h2>Actualités du jour</h2><p>En direct de nulle part — <span id="actu-date"></span>.</p></div><span class="count" id="c-actu"></span></div>
+  <ul class="feed" id="l-actu"></ul>
+</div></div></section>
+
+<section id="chiffres" hidden><div class="band"><div class="in">
+  <div class="head"><div><h2>Chiffres clés</h2><p>Calculés en direct, pour rien.</p></div><span class="count">Mis à jour chaque seconde</span></div>
+  <div class="stats" id="l-stats"></div>
+</div></div></section>
+
+<section id="boutique" hidden><div class="band"><div class="in">
+  <div class="head"><div><h2>Boutique</h2><p>Des produits accompagnés de caractéristiques parfaitement superflues.</p></div><span class="count" id="c-shop"></span></div>
+  <div class="cart" aria-live="polite">Panier : 0 article, 0,00 € <span id="cartmsg">Rien dedans. Comme prévu.</span></div>
+  <div class="grid" id="l-shop"></div>
+</div></div></section>
+
+<section id="equipe" hidden><div class="band"><div class="in">
+  <div class="head"><div><h2>L'équipe</h2><p>Ce qu'il faut savoir sur eux. Enfin, ce qu'il ne faut pas savoir.</p></div><span class="count" id="c-team"></span></div>
+  <div class="grid" id="l-team"></div>
+  <p class="small">Équipe fictive, sauf le directeur. Astuce inutile : lisez les autres noms à voix haute.</p>
+</div></div></section>
+
+<section id="faq" hidden><div class="band"><div class="in">
+  <div class="head"><div><h2>Questions fréquentes</h2><p>Que personne n'a posées.</p></div><span class="count" id="c-faq"></span></div>
+  <div id="l-faq"></div>
+</div></div></section>
+</main>
+
+<footer><div class="band"><div class="in">
+  <div class="fcols">
+    <div><b>Infos Inutiles</b><span>Ce pied de page est en bas de la page.</span></div>
+    <div><b>Mentions légales</b><span>Ce site est écrit en français, avec des lettres.</span></div>
+    <div><b>Plan du site</b><span>Sept rubriques, rangées de gauche à droite.</span></div>
+    <div><b>Contact</b><span>Il n'y a pas de formulaire. C'est une info.</span></div>
+  </div>
+  <p class="small">© <span id="yr">2026</span> Infos Inutiles — Cette ligne contient un symbole copyright.</p>
+</div></div></footer>
+
+<script>
+{
+const pages=[["accueil","Accueil"],["saviez","Le saviez-vous"],["actualites","Actualités"],["chiffres","Chiffres clés"],["boutique","Boutique"],["equipe","Équipe"],["faq","FAQ"]];
+const $=id=>document.getElementById(id);
+$('nav').innerHTML=pages.map(([id,l])=>`<a href="#${id}" data-id="${id}">${l}</a>`).join('');
+
+const saviez=[["Langue", "Le mot « long » est plus court que le mot « court »."], ["Langue", "Le mot « oiseau » contient les cinq voyelles a, e, i, o, u."], ["Langue", "Le mot « vide » n'est pas vide : il contient quatre lettres."], ["Langue", "Dans « abécédaire », les lettres a, b, c, d apparaissent dans l'ordre."], ["Langue", "Le mot « monosyllabe » a quatre syllabes."], ["Langue", "L'alphabet français compte 26 lettres."], ["Langue", "Le « œ » de « cœur » s'appelle un e dans l'o."], ["Langue", "Le point-virgule est fait d'un point et d'une virgule."], ["Langue", "Le mot « rien » contient quatre lettres, ce qui est déjà quelque chose."], ["Langue", "Le mot « oui » ne contient que des voyelles."], ["Langue", "Le mot « petit » n'est pas spécialement petit."], ["Langue", "Le mot « majuscule » s'écrit le plus souvent en minuscules."], ["Langue", "Le mot « point » ne se termine pas par un point."], ["Langue", "Un point d'interrogation pose toujours la question à la fin."], ["Langue", "Le mot « silencieux » se prononce à voix haute sans problème."], ["Langue", "Les guillemets français ressemblent à des petites flèches : « »."], ["Langue", "Le mot « fin » n'est pas à la fin de cette phrase."], ["Langue", "La lettre « z » est la dernière de l'alphabet."], ["Langue", "La lettre « a » est la première de l'alphabet, et elle le sait."], ["Langue", "Le mot « mot » est un mot."], ["Langue", "Le mot « prononciation » est plus facile à écrire qu'à prononcer vite."], ["Langue", "« Bonjour » s'utilise aussi l'après-midi."], ["Langue", "On dit « un » œuf mais « des » œufs, et ça ne se prononce pas pareil."], ["Langue", "Le mot « grand » a cinq lettres, comme le mot « petit »."], ["Langue", "Le mot « vingt » contient un g qu'on n'entend pas."], ["Langue", "Le mot « doigt » contient un g qu'on n'entend pas non plus."], ["Langue", "Le mot « paon » se prononce comme « pan »."], ["Langue", "Le mot « eau » s'écrit avec trois lettres et se prononce avec un seul son."], ["Calendrier", "Un lundi arrive toujours juste après un dimanche."], ["Calendrier", "Février est le mois le plus court de l'année."], ["Calendrier", "Une heure dure 60 minutes, y compris le lundi."], ["Calendrier", "Une semaine compte 7 jours, et ça fait longtemps que ça dure."], ["Calendrier", "Le 31 décembre est toujours suivi d'un 1er janvier."], ["Calendrier", "Une année normale compte 365 jours."], ["Calendrier", "Une année bissextile compte 366 jours."], ["Calendrier", "Une année normale compte 52 semaines et un jour."], ["Calendrier", "Un siècle dure 100 ans."], ["Calendrier", "Un millénaire dure 1 000 ans."], ["Calendrier", "Septembre vient de « sept », mais c'est le 9e mois."], ["Calendrier", "Octobre vient de « huit », mais c'est le 10e mois."], ["Calendrier", "Décembre vient de « dix », mais c'est le 12e mois."], ["Calendrier", "Une minute dure 60 secondes."], ["Calendrier", "Une journée dure 24 heures."], ["Calendrier", "Juillet et août ont tous les deux 31 jours."], ["Calendrier", "Avril compte 30 jours."], ["Calendrier", "Noël tombe le 25 décembre chaque année."], ["Calendrier", "Le week-end dure deux jours, mais paraît plus court."], ["Calendrier", "Un mardi peut tomber n'importe quel jour du mois."], ["Calendrier", "Il y a quatre saisons dans une année."], ["Calendrier", "En France, on change d'heure deux fois par an."], ["Calendrier", "Hier, c'était le jour d'avant aujourd'hui."], ["Calendrier", "Demain sera aujourd'hui demain."], ["Calendrier", "Le 1er avril dure 24 heures, comme les autres jours."], ["Objets", "Un dé à six faces a six faces."], ["Objets", "Un parapluie fermé ne protège pas de la pluie."], ["Objets", "Une pizza ronde est souvent livrée dans une boîte carrée."], ["Objets", "Sur un clavier, la barre d'espace est en général la plus grande touche."], ["Objets", "Une chaise a généralement plus de pieds qu'un humain."], ["Objets", "Un escalier sert à monter ou à descendre, selon le sens."], ["Objets", "Une gomme s'use à force d'effacer."], ["Objets", "Un crayon à papier ne contient pas de papier."], ["Objets", "Un stylo sans encre n'écrit pas."], ["Objets", "Une horloge arrêtée donne l'heure exacte deux fois par jour."], ["Objets", "Une échelle a des barreaux, sinon c'est deux bâtons."], ["Objets", "Une bougie raccourcit quand elle brûle."], ["Objets", "Un miroir inverse la gauche et la droite, pas le haut et le bas."], ["Objets", "Une lampe éteinte n'éclaire pas."], ["Objets", "Un sac vide est plus léger qu'un sac plein."], ["Objets", "Une chaussette seule est quand même une chaussette."], ["Objets", "Un trombone sert à tenir des feuilles, pas à jouer de la musique (celui-là)."], ["Objets", "Un post-it colle, mais pas pour toujours."], ["Objets", "Une télécommande se cache souvent entre les coussins du canapé."], ["Objets", "Un cadenas fermé reste fermé tant qu'on ne l'ouvre pas."], ["Objets", "Un ballon dégonflé ne rebondit pas."], ["Objets", "Une pièce de monnaie a deux faces : pile et face."], ["Objets", "Une feuille A4 est plus grande qu'une feuille A5."], ["Objets", "Un rouleau de scotch n'a ni début ni fin visible."], ["Objets", "Une montre se porte en général au poignet."], ["Objets", "Un téléphone éteint ne sonne pas."], ["Objets", "Les ciseaux coupent mieux quand ils sont ouverts puis fermés."], ["Objets", "Une règle de 30 cm mesure 30 cm."], ["Objets", "Un aimant attire le fer, pas le bois."], ["Objets", "Une enveloppe se ferme sur le côté où il y a de la colle."], ["Maison", "Une porte peut être ouverte ou fermée, rarement les deux."], ["Maison", "Une fenêtre fermée laisse passer la lumière, pas l'air."], ["Maison", "Le frigo est plus froid à l'intérieur qu'à l'extérieur."], ["Maison", "Un lit est plus confortable qu'un plancher."], ["Maison", "Une maison a au moins une porte."], ["Maison", "Une ampoule éteinte reste une ampoule."], ["Maison", "Le canapé est souvent placé face à la télé."], ["Maison", "Le robinet d'eau chaude est en général à gauche."], ["Maison", "Un oreiller se met plutôt sous la tête."], ["Maison", "Les chaussettes disparaissent parfois dans la machine à laver."], ["Maison", "Un tapis est posé par terre."], ["Maison", "Une clé sert à ouvrir la porte qui lui correspond."], ["Maison", "La poussière revient toujours."], ["Maison", "Le grenier est en haut, la cave est en bas."], ["Maison", "Une plante d'intérieur reste à l'intérieur."], ["Maison", "Le couvercle d'une casserole se pose sur la casserole."], ["Maison", "Un interrupteur sert à allumer ou à éteindre."], ["Maison", "Le four chauffe plus que le frigo."], ["Maison", "Une table a souvent quatre pieds."], ["Maison", "Le paillasson est devant la porte, pas derrière."], ["Cuisine", "Un œuf cru ne rebondit pas."], ["Cuisine", "Les pâtes cuites sont plus molles que les pâtes crues."], ["Cuisine", "Le sel et le sucre se ressemblent, mais pas en bouche."], ["Cuisine", "Une baguette est plus longue qu'un croissant."], ["Cuisine", "Un croissant a la forme d'un croissant."], ["Cuisine", "La glace fond quand il fait chaud."], ["Cuisine", "Une banane jaune est plus mûre qu'une banane verte."], ["Cuisine", "Une orange est orange, un citron n'est pas citron."], ["Cuisine", "L'eau des pâtes bout à 100 °C au niveau de la mer."], ["Cuisine", "Une tartine tombe parfois du côté du beurre."], ["Cuisine", "L'emmental a des trous, sauf quand il n'en a pas."], ["Cuisine", "Un gâteau d'anniversaire a souvent des bougies."], ["Cuisine", "Une soupe froide reste une soupe."], ["Cuisine", "La tomate est un fruit, même dans une salade."], ["Cuisine", "Un café chaud finit toujours par refroidir."], ["Cuisine", "Un verre d'eau plein contient de l'eau."], ["Cuisine", "La moutarde de Dijon est une recette : elle n'est pas forcément faite à Dijon."], ["Cuisine", "Une pomme peut être rouge, verte ou jaune."], ["Cuisine", "Les frites viennent des pommes de terre."], ["Cuisine", "Un sandwich a au moins deux tranches de pain."], ["Cuisine", "Le chocolat fond dans la main si on le garde trop longtemps."], ["Cuisine", "Une crêpe se retourne au moins une fois."], ["Cuisine", "Le pain grillé est plus dur que le pain frais."], ["Cuisine", "Une carotte crue croque plus qu'une carotte cuite."], ["Cuisine", "Le riz cuit prend plus de place que le riz cru."], ["Corps", "La plupart des gens ont dix doigts."], ["Corps", "On a deux coudes, un à chaque bras."], ["Corps", "On ne peut pas se lécher le coude, ou en tout cas pas facilement."], ["Corps", "On ferme les yeux pour dormir."], ["Corps", "On a un nez au milieu du visage."], ["Corps", "Les ongles poussent, même quand on ne les regarde pas."], ["Corps", "Les cheveux poussent aussi."], ["Corps", "On a deux oreilles et une seule bouche."], ["Corps", "On a 26 lettres dans l'alphabet et 10 doigts pour les taper."], ["Corps", "On marche en mettant un pied devant l'autre."], ["Corps", "Un bâillement en entraîne souvent un autre."], ["Corps", "Les genoux plient dans un seul sens."], ["Corps", "On est un peu plus grand le matin que le soir."], ["Corps", "Le pouce est le doigt le plus court de la main."], ["Corps", "On ne peut pas respirer et avaler en même temps."], ["Corps", "Le cœur bat même quand on dort."], ["Corps", "On cligne des yeux sans y penser."], ["Corps", "On a des empreintes digitales au bout des doigts."], ["Corps", "Les dents de lait tombent, les autres non (normalement)."], ["Corps", "Le petit doigt est petit."], ["Animaux", "Une araignée a huit pattes."], ["Animaux", "Une vache a quatre pattes."], ["Animaux", "Les poules n'ont pas de dents."], ["Animaux", "La baleine est un mammifère, pas un poisson."], ["Animaux", "Les dauphins respirent de l'air."], ["Animaux", "Le zèbre a des rayures."], ["Animaux", "Un hippopotame ne sait pas voler."], ["Animaux", "Un escargot transporte sa coquille partout."], ["Animaux", "Les girafes ont un long cou."], ["Animaux", "Le pingouin et le manchot ne sont pas le même animal."], ["Animaux", "La plupart des mille-pattes ont bien moins de mille pattes."], ["Animaux", "Un poisson rouge n'est pas toujours rouge."], ["Animaux", "En français, le chat fait « miaou »."], ["Animaux", "En français, le chien fait « ouaf »."], ["Animaux", "En français, le coq fait « cocorico »."], ["Animaux", "Un chat n'aboie pas."], ["Animaux", "Une tortue avance moins vite qu'un lièvre, en général."], ["Animaux", "Les abeilles font du miel, pas de la confiture."], ["Animaux", "Le poussin devient une poule ou un coq."], ["Animaux", "Le têtard devient une grenouille."], ["Animaux", "La chenille devient un papillon."], ["Animaux", "Un éléphant a une trompe."], ["Animaux", "Un kangourou se déplace en sautant."], ["Animaux", "Les oiseaux ont des plumes."], ["Nature", "L'eau gèle à 0 °C."], ["Nature", "0 °C, c'est 32 °F."], ["Nature", "La glace flotte sur l'eau."], ["Nature", "La Terre tourne, même quand on ne regarde pas."], ["Nature", "La Lune n'est pas faite de fromage."], ["Nature", "Le Soleil se lève à peu près à l'est."], ["Nature", "La lumière va plus vite que le son."], ["Nature", "Un kilo de plumes pèse autant qu'un kilo de plomb."], ["Nature", "Il fait en général plus froid en hiver qu'en été en France."], ["Nature", "La pluie tombe vers le bas."], ["Nature", "Un arc-en-ciel apparaît souvent quand il y a du soleil et de la pluie."], ["Nature", "La neige est froide."], ["Nature", "Les feuilles des arbres tombent surtout en automne."], ["Nature", "La mer est salée."], ["Nature", "Le ciel est bleu la journée quand il fait beau."], ["Nature", "Il fait nuit la nuit."], ["Nature", "Un nuage n'est pas en coton."], ["Nature", "Le vent ne se voit pas, mais il pousse les choses."], ["Nature", "Une montagne est plus haute qu'une colline."], ["Nature", "Les étoiles sont encore là pendant la journée, on ne les voit juste pas."], ["Transports", "Un vélo a deux roues, un tricycle en a trois."], ["Transports", "En France, les voitures roulent à droite."], ["Transports", "En France, le volant est à gauche."], ["Transports", "Un feu rouge veut dire « stop »."], ["Transports", "Un feu vert veut dire « on y va »."], ["Transports", "Un TGV va plus vite qu'un escargot."], ["Transports", "Le métro passe souvent sous terre, sauf quand il passe dessus."], ["Transports", "Un bus a plus de sièges qu'une moto."], ["Transports", "Un avion vole plus haut qu'un cerf-volant."], ["Transports", "Une voiture sans essence ni batterie n'avance pas."], ["Transports", "Un rond-point est rond."], ["Transports", "Un train roule sur des rails."], ["Transports", "Un bateau flotte, en principe."], ["Transports", "Un vélo sans pédales s'appelle une draisienne."], ["Transports", "Un ticket de métro composté a déjà servi."], ["École", "Une salle de classe a un tableau."], ["École", "Les vacances arrivent toujours après les cours."], ["École", "Un cartable est plus lourd quand il est plein."], ["École", "Une copie double fait quatre pages."], ["École", "Une calculatrice éteinte ne calcule rien."], ["École", "La sonnerie indique la fin du cours, pas l'enseignant (officiellement)."], ["École", "Un surligneur sert à surligner."], ["École", "Le lundi matin arrive après le week-end."], ["École", "Un devoir non fait reste à faire."], ["École", "Une moyenne de 10 sur 20, c'est la moitié."], ["École", "Un trimestre dure environ trois mois."], ["École", "Un semestre dure environ six mois."], ["École", "Le stylo quatre couleurs a quatre couleurs."], ["École", "Une règle sert à tracer des traits droits."], ["École", "Le compas sert à tracer des ronds, pas à trouver le nord."], ["Sport", "Un ballon de foot est rond."], ["Sport", "Un ballon de rugby n'est pas rond."], ["Sport", "Au foot, une équipe compte onze joueurs sur le terrain."], ["Sport", "Au basket, une équipe compte cinq joueurs sur le terrain."], ["Sport", "Un marathon fait un peu plus de 42 km."], ["Sport", "Une piscine olympique mesure 50 mètres de long."], ["Sport", "Au tennis, on compte 15, 30, 40, puis jeu."], ["Sport", "Un match nul, c'est quand personne ne gagne."], ["Sport", "Les Jeux olympiques d'été ont lieu tous les quatre ans."], ["Sport", "Le Tour de France se fait à vélo."], ["Vous", "Si vous lisez ceci, vous savez lire."], ["Vous", "Vous venez de lire cette phrase."], ["Vous", "Vous clignez des yeux en ce moment. Enfin, parfois."], ["Vous", "Vous êtes en train de lire une info inutile."], ["Vous", "Vous respirez en lisant ceci."], ["Vous", "Vous êtes plus vieux qu'au début de cette phrase."], ["Vous", "Vous regardez un écran."], ["Vous", "Vous avez cliqué pour arriver ici."], ["Vous", "Vous ne connaissiez pas cette info il y a trois secondes."], ["Vous", "Vous allez l'oublier dans cinq minutes."], ["Vous", "Vous êtes la seule personne à lire cette info dans votre fauteuil."], ["Vous", "Vous venez de penser à votre langue dans votre bouche."], ["Vous", "Vous lisez de gauche à droite."], ["Vous", "Vous êtes en train de scroller."], ["Vous", "Vous auriez pu faire autre chose."], ["Ce site", "Ce site contient 500 infos inutiles dans cette rubrique."], ["Ce site", "Le logo de ce site est un « i » dans un carré bleu."], ["Ce site", "Le bouton « Encore une » affiche encore une info."], ["Ce site", "Cette info est l'une des 500. Pas la meilleure."], ["Ce site", "Ce site n'a pas de formulaire de contact."], ["Ce site", "Ce site a un pied de page, en bas."], ["Ce site", "Ce site est écrit en français."], ["Ce site", "Les post-it de ce site sont jaunes."], ["Ce site", "Cette rubrique s'appelle « Le saviez-vous ? »."], ["Ce site", "Ce site a été fait en un après-midi."], ["Ce site", "Ce site n'est pas vide, contrairement à son cousin."], ["Ce site", "Ce site ne sert à rien, et c'est voulu."], ["Ce site", "Le menu de ce site est en haut."], ["Ce site", "Ce site utilise la police Archivo."], ["Ce site", "Cette info parle de ce site."], ["Chiffres", "Le chiffre 8 couché ressemble au symbole de l'infini."], ["Chiffres", "Le nombre zéro ne vaut rien, mais il compte quand même."], ["Chiffres", "En toutes lettres, « un » est le nombre le plus court."], ["Chiffres", "Un et un font deux, même le dimanche."], ["Chiffres", "Un million, c'est mille fois mille."], ["Chiffres", "La moitié d'une moitié, c'est un quart."], ["Chiffres", "Le nombre 100 a deux zéros."], ["Chiffres", "Le nombre 1 000 a trois zéros."], ["Chiffres", "Le chiffre 6 à l'envers ressemble à un 9."], ["Chiffres", "Un nombre pair plus un nombre pair donne un nombre pair."], ["Chiffres", "Un nombre impair plus un nombre impair donne un nombre pair."], ["Chiffres", "Tout nombre multiplié par zéro donne zéro."], ["Chiffres", "Tout nombre multiplié par un reste le même."], ["Alphabet", "La lettre « a » est la 1re lettre de l'alphabet."], ["Alphabet", "La lettre « b » est la 2e lettre de l'alphabet."], ["Alphabet", "La lettre « c » est la 3e lettre de l'alphabet."], ["Alphabet", "La lettre « d » est la 4e lettre de l'alphabet."], ["Alphabet", "La lettre « e » est la 5e lettre de l'alphabet."], ["Alphabet", "La lettre « f » est la 6e lettre de l'alphabet."], ["Alphabet", "La lettre « g » est la 7e lettre de l'alphabet."], ["Alphabet", "La lettre « h » est la 8e lettre de l'alphabet."], ["Alphabet", "La lettre « i » est la 9e lettre de l'alphabet."], ["Alphabet", "La lettre « j » est la 10e lettre de l'alphabet."], ["Alphabet", "La lettre « k » est la 11e lettre de l'alphabet."], ["Alphabet", "La lettre « l » est la 12e lettre de l'alphabet."], ["Alphabet", "La lettre « m » est la 13e lettre de l'alphabet."], ["Alphabet", "La lettre « n » est la 14e lettre de l'alphabet."], ["Alphabet", "La lettre « o » est la 15e lettre de l'alphabet."], ["Alphabet", "La lettre « p » est la 16e lettre de l'alphabet."], ["Alphabet", "La lettre « q » est la 17e lettre de l'alphabet."], ["Alphabet", "La lettre « r » est la 18e lettre de l'alphabet."], ["Alphabet", "La lettre « s » est la 19e lettre de l'alphabet."], ["Alphabet", "La lettre « t » est la 20e lettre de l'alphabet."], ["Alphabet", "La lettre « u » est la 21e lettre de l'alphabet."], ["Alphabet", "La lettre « v » est la 22e lettre de l'alphabet."], ["Alphabet", "La lettre « w » est la 23e lettre de l'alphabet."], ["Alphabet", "La lettre « x » est la 24e lettre de l'alphabet."], ["Alphabet", "La lettre « y » est la 25e lettre de l'alphabet."], ["Alphabet", "La lettre « z » est la 26e lettre de l'alphabet."], ["Mots", "Le mot « chat » contient 4 lettres."], ["Mots", "Le mot « chien » contient 5 lettres."], ["Mots", "Le mot « maison » contient 6 lettres."], ["Mots", "Le mot « ordinateur » contient 10 lettres."], ["Mots", "Le mot « baguette » contient 8 lettres."], ["Mots", "Le mot « anticonstitutionnellement » contient 25 lettres."], ["Mots", "Le mot « papillon » contient 8 lettres."], ["Mots", "Le mot « éléphant » contient 8 lettres."], ["Mots", "Le mot « croissant » contient 9 lettres."], ["Mots", "Le mot « parapluie » contient 9 lettres."], ["Mots", "Le mot « chaussette » contient 10 lettres."], ["Mots", "Le mot « escargot » contient 8 lettres."], ["Mots", "Le mot « bibliothèque » contient 12 lettres."], ["Mots", "Le mot « hippopotame » contient 11 lettres."], ["Mots", "Le mot « girafe » contient 6 lettres."], ["Mots", "Le mot « crocodile » contient 9 lettres."], ["Mots", "Le mot « trampoline » contient 10 lettres."], ["Mots", "Le mot « télévision » contient 10 lettres."], ["Mots", "Le mot « pamplemousse » contient 12 lettres."], ["Mots", "Le mot « fourchette » contient 10 lettres."], ["Mots", "Le mot « cuillère » contient 8 lettres."], ["Mots", "Le mot « couteau » contient 7 lettres."], ["Mots", "Le mot « boulangerie » contient 11 lettres."], ["Mots", "Le mot « pharmacie » contient 9 lettres."], ["Mots", "Le mot « armoire » contient 7 lettres."], ["Mots", "Le mot « tabouret » contient 8 lettres."], ["Mots", "Le mot « oreiller » contient 8 lettres."], ["Mots", "Le mot « dentifrice » contient 10 lettres."], ["Mots", "Le mot « savon » contient 5 lettres."], ["Mots", "Le mot « serviette » contient 9 lettres."], ["Mots", "Le mot « brosse » contient 6 lettres."], ["Mots", "Le mot « peigne » contient 6 lettres."], ["Mots", "Le mot « cartable » contient 8 lettres."], ["Mots", "Le mot « trousse » contient 7 lettres."], ["Mots", "Le mot « gomme » contient 5 lettres."], ["Mots", "Le mot « crayon » contient 6 lettres."], ["Mots", "Le mot « calculatrice » contient 12 lettres."], ["Mots", "Le mot « dictionnaire » contient 12 lettres."], ["Mots", "Le mot « grenouille » contient 10 lettres."], ["Mots", "Le mot « papillote » contient 9 lettres."], ["Mots", "Le mot « ratatouille » contient 11 lettres."], ["Mots", "Le mot « moutarde » contient 8 lettres."], ["Mots", "Le mot « cornichon » contient 9 lettres."], ["Mots", "Le mot « saucisson » contient 9 lettres."], ["Mots", "Le mot « camembert » contient 9 lettres."], ["Mots", "Le mot « raclette » contient 8 lettres."], ["Mots", "Le mot « tartiflette » contient 11 lettres."], ["Mots", "Le mot « crêpe » contient 5 lettres."], ["Mots", "Le mot « galette » contient 7 lettres."], ["Mots", "Le mot « chocolat » contient 8 lettres."], ["Mots", "Le mot « vélo » contient 4 lettres."], ["Mots", "Le mot « trottinette » contient 11 lettres."], ["Mots", "Le mot « autobus » contient 7 lettres."], ["Mots", "Le mot « tramway » contient 7 lettres."], ["Mots", "Le mot « aéroport » contient 8 lettres."], ["Mots", "Le mot « hélicoptère » contient 11 lettres."], ["Mots", "Le mot « sous-marin » contient 9 lettres."], ["Mots", "Le mot « montgolfière » contient 12 lettres."], ["Mots", "Le mot « lune » contient 4 lettres."], ["Mots", "Le mot « soleil » contient 6 lettres."], ["Mots", "« radar » se lit pareil dans les deux sens."], ["Mots", "« rotor » se lit pareil dans les deux sens."], ["Mots", "« kayak » se lit pareil dans les deux sens."], ["Mots", "« elle » se lit pareil dans les deux sens."], ["Mots", "« ici » se lit pareil dans les deux sens."], ["Mots", "« été » se lit pareil dans les deux sens."], ["Mots", "« non » se lit pareil dans les deux sens."], ["Mots", "« gag » se lit pareil dans les deux sens."], ["Mots", "« sas » se lit pareil dans les deux sens."], ["Mots", "« ses » se lit pareil dans les deux sens."], ["Mots", "« tôt » se lit pareil dans les deux sens."], ["Mots", "« ressasser » se lit pareil dans les deux sens."], ["Mots", "« coloc » se lit pareil dans les deux sens."], ["Mots", "« selles » se lit pareil dans les deux sens."], ["Mots", "« erre » se lit pareil dans les deux sens."], ["Mots", "« sus » se lit pareil dans les deux sens."], ["Mots", "« Laval » se lit pareil dans les deux sens."], ["Mots", "« Anna » se lit pareil dans les deux sens."], ["Mots", "« bob » se lit pareil dans les deux sens."], ["Mots", "« pop » se lit pareil dans les deux sens."], ["Mots", "« chien » et « niche » s'écrivent avec les mêmes lettres."], ["Mots", "« ironique » et « onirique » s'écrivent avec les mêmes lettres."], ["Mots", "« parisien » et « aspirine » s'écrivent avec les mêmes lettres."], ["Mots", "« maire » et « aimer » s'écrivent avec les mêmes lettres."], ["Mots", "« écran » et « nacré » s'écrivent avec les mêmes lettres."], ["Mots", "« orange » et « organe » s'écrivent avec les mêmes lettres."], ["Mots", "« ange » et « nage » s'écrivent avec les mêmes lettres."], ["Mots", "« rame » et « arme » s'écrivent avec les mêmes lettres."], ["Mots", "« mare » et « amer » s'écrivent avec les mêmes lettres."], ["Mots", "« nectar » et « carnet » s'écrivent avec les mêmes lettres."], ["Mots", "« pirate » et « patrie » s'écrivent avec les mêmes lettres."], ["Mots", "« patrie » et « partie » s'écrivent avec les mêmes lettres."], ["Mots", "« sel » et « les » s'écrivent avec les mêmes lettres."], ["Mots", "« rien » et « rein » s'écrivent avec les mêmes lettres."], ["Mots", "« rein » et « nier » s'écrivent avec les mêmes lettres."], ["Mots", "« crâne » et « nacre » s'écrivent avec les mêmes lettres."], ["Mots", "« nacre » et « rance » s'écrivent avec les mêmes lettres."], ["Mots", "« endormi » et « dominer » s'écrivent avec les mêmes lettres."], ["Mots", "« soir » et « rois » s'écrivent avec les mêmes lettres."], ["Mots", "« port » et « trop » s'écrivent avec les mêmes lettres."], ["Mots", "« trace » et « carte » s'écrivent avec les mêmes lettres."], ["Mots", "« chine » et « niche » s'écrivent avec les mêmes lettres."], ["Mots", "« argent » et « gérant » s'écrivent avec les mêmes lettres."], ["Mots", "« police » et « picole » s'écrivent avec les mêmes lettres."], ["Mots", "« singe » et « signe » s'écrivent avec les mêmes lettres."], ["Chiffres", "2 est le seul nombre premier pair."], ["Chiffres", "3 est un nombre premier : il ne se divise que par 1 et par lui-même."], ["Chiffres", "5 est un nombre premier : il ne se divise que par 1 et par lui-même."], ["Chiffres", "7 est un nombre premier : il ne se divise que par 1 et par lui-même."], ["Chiffres", "11 est un nombre premier : il ne se divise que par 1 et par lui-même."], ["Chiffres", "13 est un nombre premier : il ne se divise que par 1 et par lui-même."], ["Chiffres", "17 est un nombre premier : il ne se divise que par 1 et par lui-même."], ["Chiffres", "19 est un nombre premier : il ne se divise que par 1 et par lui-même."], ["Chiffres", "23 est un nombre premier : il ne se divise que par 1 et par lui-même."], ["Chiffres", "29 est un nombre premier : il ne se divise que par 1 et par lui-même."], ["Chiffres", "31 est un nombre premier : il ne se divise que par 1 et par lui-même."], ["Chiffres", "37 est un nombre premier : il ne se divise que par 1 et par lui-même."], ["Chiffres", "41 est un nombre premier : il ne se divise que par 1 et par lui-même."], ["Chiffres", "43 est un nombre premier : il ne se divise que par 1 et par lui-même."], ["Chiffres", "47 est un nombre premier : il ne se divise que par 1 et par lui-même."], ["Chiffres", "53 est un nombre premier : il ne se divise que par 1 et par lui-même."], ["Chiffres", "59 est un nombre premier : il ne se divise que par 1 et par lui-même."], ["Chiffres", "61 est un nombre premier : il ne se divise que par 1 et par lui-même."], ["Chiffres", "67 est un nombre premier : il ne se divise que par 1 et par lui-même."], ["Chiffres", "71 est un nombre premier : il ne se divise que par 1 et par lui-même."], ["Chiffres", "73 est un nombre premier : il ne se divise que par 1 et par lui-même."], ["Chiffres", "79 est un nombre premier : il ne se divise que par 1 et par lui-même."], ["Chiffres", "83 est un nombre premier : il ne se divise que par 1 et par lui-même."], ["Chiffres", "89 est un nombre premier : il ne se divise que par 1 et par lui-même."], ["Chiffres", "97 est un nombre premier : il ne se divise que par 1 et par lui-même."], ["Chiffres", "7 × 8 = 56, et ça ne changera pas."], ["Chiffres", "6 × 9 = 54, et ça ne changera pas."], ["Chiffres", "8 × 8 = 64, et ça ne changera pas."], ["Chiffres", "9 × 9 = 81, et ça ne changera pas."], ["Chiffres", "12 × 12 = 144, et ça ne changera pas."], ["Chiffres", "7 × 7 = 49, et ça ne changera pas."], ["Chiffres", "6 × 7 = 42, et ça ne changera pas."], ["Chiffres", "4 × 8 = 32, et ça ne changera pas."], ["Chiffres", "3 × 9 = 27, et ça ne changera pas."], ["Chiffres", "11 × 11 = 121, et ça ne changera pas."], ["Chiffres", "5 × 5 = 25, et ça ne changera pas."], ["Chiffres", "13 × 3 = 39, et ça ne changera pas."], ["Chiffres", "25 × 4 = 100, et ça ne changera pas."], ["Chiffres", "9 × 8 = 72, et ça ne changera pas."], ["Chiffres", "6 × 6 = 36, et ça ne changera pas."], ["Chiffres", "7 × 9 = 63, et ça ne changera pas."], ["Chiffres", "8 × 6 = 48, et ça ne changera pas."], ["Chiffres", "15 × 15 = 225, et ça ne changera pas."], ["Chiffres", "12 × 5 = 60, et ça ne changera pas."], ["Chiffres", "4 × 4 = 16, et ça ne changera pas."], ["Chiffres", "1 heure = 60 minutes = 3 600 secondes."], ["Chiffres", "2 heures = 120 minutes = 7 200 secondes."], ["Chiffres", "3 heures = 180 minutes = 10 800 secondes."], ["Chiffres", "5 heures = 300 minutes = 18 000 secondes."], ["Chiffres", "8 heures = 480 minutes = 28 800 secondes."], ["Chiffres", "10 heures = 600 minutes = 36 000 secondes."], ["Chiffres", "12 heures = 720 minutes = 43 200 secondes."], ["Chiffres", "24 heures = 1 440 minutes = 86 400 secondes."], ["Chiffres", "48 heures = 2 880 minutes = 172 800 secondes."], ["Chiffres", "100 heures = 6 000 minutes = 360 000 secondes."], ["Calendrier", "Le 1er janvier est le 1er jour de l'année."], ["Calendrier", "Le 2 février est le 33e jour de l'année."], ["Calendrier", "Le 14 février est le 45e jour de l'année."], ["Calendrier", "Le 28 février est le 59e jour de l'année."], ["Calendrier", "Le 1er mars est le 60e jour de l'année (61e les années bissextiles)."], ["Calendrier", "Le 20 mars est le 79e jour de l'année (80e les années bissextiles)."], ["Calendrier", "Le 1er avril est le 91e jour de l'année (92e les années bissextiles)."], ["Calendrier", "Le 1er mai est le 121e jour de l'année (122e les années bissextiles)."], ["Calendrier", "Le 8 mai est le 128e jour de l'année (129e les années bissextiles)."], ["Calendrier", "Le 21 juin est le 172e jour de l'année (173e les années bissextiles)."], ["Calendrier", "Le 14 juillet est le 195e jour de l'année (196e les années bissextiles)."], ["Calendrier", "Le 15 août est le 227e jour de l'année (228e les années bissextiles)."], ["Calendrier", "Le 1er septembre est le 244e jour de l'année (245e les années bissextiles)."], ["Calendrier", "Le 31 octobre est le 304e jour de l'année (305e les années bissextiles)."], ["Calendrier", "Le 1er novembre est le 305e jour de l'année (306e les années bissextiles)."], ["Calendrier", "Le 11 novembre est le 315e jour de l'année (316e les années bissextiles)."], ["Calendrier", "Le 24 décembre est le 358e jour de l'année (359e les années bissextiles)."], ["Calendrier", "Le 25 décembre est le 359e jour de l'année (360e les années bissextiles)."], ["Calendrier", "Le 31 décembre est le 365e jour de l'année (366e les années bissextiles)."], ["Calendrier", "Le 13 janvier est le 13e jour de l'année."], ["Calendrier", "Le 22 septembre est le 265e jour de l'année (266e les années bissextiles)."], ["Calendrier", "Le 5 juin est le 156e jour de l'année (157e les années bissextiles)."], ["Calendrier", "Le 30 avril est le 120e jour de l'année (121e les années bissextiles)."], ["Calendrier", "Le 17 mars est le 76e jour de l'année (77e les années bissextiles)."], ["Calendrier", "Le 9 octobre est le 282e jour de l'année (283e les années bissextiles)."], ["Calendrier", "Le 3 août est le 215e jour de l'année (216e les années bissextiles)."], ["Calendrier", "Le 26 janvier est le 26e jour de l'année."], ["Calendrier", "Le 19 novembre est le 323e jour de l'année (324e les années bissextiles)."], ["Calendrier", "Le 7 juillet est le 188e jour de l'année (189e les années bissextiles)."], ["Calendrier", "Le 12 décembre est le 346e jour de l'année (347e les années bissextiles)."], ["Calendrier", "Le 29 juin est le 180e jour de l'année (181e les années bissextiles)."], ["Calendrier", "Le 4 octobre est le 277e jour de l'année (278e les années bissextiles)."], ["Calendrier", "Le 16 mai est le 136e jour de l'année (137e les années bissextiles)."], ["Calendrier", "Le 23 août est le 235e jour de l'année (236e les années bissextiles)."], ["Calendrier", "Le 10 mars est le 69e jour de l'année (70e les années bissextiles)."], ["Calendrier", "Le 27 avril est le 117e jour de l'année (118e les années bissextiles)."], ["Calendrier", "Le 6 septembre est le 249e jour de l'année (250e les années bissextiles)."], ["Calendrier", "Le 18 février est le 49e jour de l'année."], ["Calendrier", "Le 21 décembre est le 355e jour de l'année (356e les années bissextiles)."]];
+
+const actu=[
+["07:12","Le jour s'est levé. Comme hier."],
+["08:03","Une personne a cherché ses clés. Elles étaient dans sa poche."],
+["09:41","Un café a refroidi sur un bureau."],
+["10:20","Un pigeon a marché. Puis il s'est arrêté."],
+["11:00","Il est 11 h. Nos équipes confirment."],
+["12:15","Quelqu'un a mangé. Il n'avait plus faim après."],
+["13:30","Un stylo a été prêté. Il n'a pas été rendu."],
+["14:00","Ce site a été mis à jour pour ajouter cette actualité."],
+["15:22","Un nuage est passé. Il n'est pas revenu."],
+["16:45","Une porte a été ouverte, puis fermée."],
+["18:05","Le __JOUR__ continue."],
+["19:30","La nuit est prévue pour ce soir."]];
+
+const hs=[
+["Le Vide Premium","49,99 €",["Version améliorée du vide normal","Garanti sans contenu","Livré dans un carton vide, lui aussi"]],
+["Bouton « Acheter » qui marche","19,99 €",["Le seul de la boutique","Très demandé","Victime de son succès"]],
+["Un truc","Prix sur demande",["On ne sait pas ce que c'est","On n'en a jamais eu","Ça se vend très bien quand même"]],
+["Le stock","Inestimable",["Tout le stock de la boutique","Introuvable lui-même","Si vous le trouvez, prévenez-nous"]],
+["Patience (recharge)","2,00 €",["Pour les clients qui cliquent trop","Rupture depuis votre 3e clic","Réassort prévu : jamais"]],
+["Chaussette (droite)","2,50 €",["La sœur de la chaussette gauche","Partie en machine en 2019","Toujours pas revenue"]]];
+const shop=[
+["Un caillou","4,99 €",["Poids : celui d'un caillou","Couleur : gris caillou","Livré sans mode d'emploi, il n'en a pas besoin"]],
+["Une chaussette (gauche)","2,50 €",["Taille : unique","Fonctionne aussi sur le pied droit","La droite n'est pas vendue ici"]],
+["Bocal d’air frais","9,90 €",["Contenance : 50 cl d'air","Mis en bocal un mardi","Se respire une seule fois"]],
+["Horloge arrêtée","12,00 €",["Donne l'heure exacte deux fois par jour","Ne fait pas tic-tac","Pile non incluse, et non nécessaire"]]];
+
+const team=[
+["Martin","Directeur général",["A commandé ce site un mercredi après-midi au lieu de faire autre chose","Seul membre de l'équipe dont le nom n'est pas un jeu de mots","A validé les 500 infos inutiles sans toutes les lire (probablement)"]],
+["Jean Sérien","Ancien directeur général, rétrogradé aux réunions",["Répond « aucune idée » à toutes les réunions, y compris celles qu'il organise","Garde son mug « Meilleur directeur du monde ». Personne n'ose lui reprendre","Sait qu'il y a 14 marches dans l'escalier du bureau. Personne ne lui a demandé"]],
+["Gérard Menvussa","Responsable des infos inutiles",["Préfère le chiffre 4 et trouve le 7 surcoté","A vu une vache de loin en 2011. Il en parle encore","Connaît la couleur de son lacet gauche (beige). Pas du droit"]],
+["Alain Terieur","Responsable de l'open space",["N'a jamais été vu dehors","A refusé une promotion parce que le nouveau bureau avait une fenêtre","Arrose une plante en plastique tous les lundis. Elle va très bien"]],
+["Sarah Croche","Standardiste",["Raccroche avant même que ça sonne","Son message de répondeur dit juste « non »","Détient le record interne de mise en attente : 3 h 12"]],
+["Annie Versaire","Stagiaire",["Apporte un gâteau tous les jours, au cas où ce serait l'anniversaire de quelqu'un","Sait siffler, mais seulement en inspirant","A fait la photocopie d'une photocopie pour voir. Ça ressemblait à une photocopie"]]];
+
+const faq=[
+["Combien de rubriques compte ce site ?","Sept. Celle-ci en fait partie."],
+["Combien d'infos dans « Le saviez-vous » ?","500 tout rond. On a compté."],
+["Ce site sert-il à quelque chose ?","Non. C'est d'ailleurs l'info la plus utile du site."],
+["De quelle couleur est le logo ?","Bleu, avec un « i » blanc dedans."],
+["Les infos sont-elles vraies ?","Oui, malheureusement. C'est ce qui les rend inutiles."],
+["Peut-on proposer une info inutile ?","On ne sait pas, personne n'a essayé."],
+["Combien de questions dans cette FAQ ?","Sept, en comptant celle-ci."]];
+
+const stats=[
+["s","secondes passées sur ce site"],["clics","clics depuis votre arrivée"],["mots","mots sur cette page"],["e","lettres « e » sur cette page"],
+["w","pixels de largeur d'écran"],["j","jour de l'année aujourd'hui"],["h","heures restantes avant minuit"],["r","rubriques dans le menu"]];
+
+const cats=['Tout',...new Set(saviez.map(x=>x[0]))];let cat='Tout',lim=60;
+$('chips').innerHTML=cats.map(c=>`<button type="button" data-c="${c}" aria-pressed="${c==='Tout'}">${c} <small>${c==='Tout'?saviez.length:saviez.filter(x=>x[0]===c).length}</small></button>`).join('');
+const norm=t=>t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const renderS=()=>{const q=norm($('sq').value.trim());
+  const list=saviez.map((x,i)=>[...x,i+1]).filter(([c,t])=>(cat==='Tout'||c===cat)&&(!q||norm(t).includes(q)));
+  $('l-saviez').innerHTML=list.length?list.slice(0,lim).map(([c,t,n])=>`<div class="note"><span>${c}<em>n° ${n}</em></span>${t}</div>`).join(''):`<p class="empty">Aucune info inutile pour « ${esc($('sq').value)} ». C'est presque une info utile.</p>`;
+  $('more').hidden=list.length<=lim;$('more').textContent=`Afficher plus (${Math.max(0,list.length-lim)} restantes)`;
+  $('c-saviez').textContent=list.length+(list.length>1?' infos':' info');};
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;lim=60;
+  for(const x of $('chips').children)x.setAttribute('aria-pressed',x===b);renderS();});
+$('sq').addEventListener('input',()=>{lim=60;renderS();});
+$('more').addEventListener('click',()=>{lim+=60;renderS();});
+renderS();
+{const d=new Date(),jour=d.toLocaleDateString('fr-FR',{weekday:'long'}),now=d.getHours()*60+d.getMinutes();
+  const past=actu.map(([h,t])=>[h,t.replace('__JOUR__',jour)]).filter(([h])=>{const[a,b]=h.split(':').map(Number);return a*60+b<=now}).reverse();
+  $('l-actu').innerHTML=past.length?past.map(([h,t])=>`<li><time>${h}</time><span>${t}</span></li>`).join(''):`<li><time>--:--</time><span>Rien ne s'est encore passé aujourd'hui. Revenez plus tard, il ne se passera pas grand-chose non plus.</span></li>`;
+  $('actu-date').textContent=d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  $('c-actu').textContent=past.length+(past.length>1?' actualités':' actualité');$('yr').textContent=d.getFullYear();}
+$('l-shop').innerHTML=shop.map(([n,p,l])=>`<div class="card"><h3>${n}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><div class="price">${p}</div></div>`).join('')+hs.map(([n,p,l],i)=>`<div class="card hs"><span class="tag">Hors stock</span><h3>${n}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><div class="price">${p}</div><button class="btn buy" data-i="${i}">Ajouter au panier</button><p class="buymsg" aria-live="polite"></p></div>`).join('');
+$('l-team').innerHTML=team.map(([n,r,l])=>`<div class="card"><h3>${n}</h3><div class="role">${r}</div><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+$('l-faq').innerHTML=faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+$('l-stats').innerHTML=stats.map(([k,l])=>`<div class="stat"><b id="st-${k}">…</b><span>${l}</span></div>`).join('');
+
+$('c-shop').textContent=(shop.length+hs.length)+' produits, dont '+hs.length+' introuvables';
+{const msgs=["Hors stock.","Toujours hors stock.","Oui, toujours.","Vous savez que cliquer ne remplit pas le stock ?","On a vérifié dans la réserve. Rien.","On a vérifié une deuxième fois. Toujours rien.","Vous commencez à nous inquiéter.","Le bouton est fatigué.","Ce bouton ne fait rien. Il n'a jamais rien fait.","Respirez un coup.","Allez faire un tour, on vous appelle si ça change. Ça ne changera pas.","Vous avez gagné : rien. Comme d'habitude."];
+ let total=0;const btns=document.querySelectorAll('.buy');
+ const cart=["Rien dedans. Comme prévu.","Toujours rien dedans.","Le panier se sent seul.","Le panier a démissionné."];
+ $('l-shop').addEventListener('click',e=>{const b=e.target.closest('.buy');if(!b)return;total++;
+  const n=(+b.dataset.n||0)+1;b.dataset.n=n;b.nextElementSibling.textContent=msgs[Math.min(n,msgs.length)-1]+(n>3?` (${n} clics)`:'');
+  if(n>=6)b.textContent='Ajouter au panier (vraiment ?)';if(n>=10)b.textContent='Arrêtez';
+  $('cartmsg').textContent=cart[Math.min(Math.floor(total/5),cart.length-1)]+(total>1?` Vous avez cliqué ${total} fois sur du vide.`:'');});}$('c-team').textContent=team.length+' personnes';$('c-faq').textContent=faq.length+' questions';
+
+const all=[...saviez.map(x=>x[1]),...actu.filter(x=>!x[1].includes('__')).map(x=>x[1]),...shop.flatMap(x=>x[2].map(y=>x[0]+' : '+y.toLowerCase())),...team.flatMap(x=>x[2].map(y=>x[0]+' : '+y.charAt(0).toLowerCase()+y.slice(1))),...faq.map(x=>x[0]+' '+x[1])];
+const total=all.length+stats.length;
+let shown=0;const tick=()=>{shown=Math.min(total,shown+2);$('total').textContent=shown;if(shown<total)requestAnimationFrame(tick)};tick();
+let last=-1;const pick=()=>{let i;do{i=Math.floor(Math.random()*all.length)}while(i===last&&all.length>1);last=i;$('rnd').textContent=all[i];const p=$('rnd');p.style.animation='none';p.offsetHeight;p.style.animation=''};
+$('again').addEventListener('click',pick);pick();
+
+const t0=Date.now();let clicks=0;addEventListener('click',()=>clicks++);
+const fmt=n=>n.toLocaleString('fr-FR');
+const upd=()=>{const txt=document.body.innerText,d=new Date(),start=new Date(d.getFullYear(),0,0);
+  $('st-s').textContent=fmt(Math.floor((Date.now()-t0)/1000));$('st-clics').textContent=fmt(clicks);
+  $('st-mots').textContent=fmt(txt.split(/\s+/).filter(Boolean).length);$('st-e').textContent=fmt((txt.match(/e/gi)||[]).length);
+  $('st-w').textContent=fmt(innerWidth);$('st-j').textContent=fmt(Math.floor((d-start)/864e5));
+  $('st-h').textContent=fmt(23-d.getHours());$('st-r').textContent=pages.length;};
+upd();setInterval(upd,1000);
+
+const show=()=>{let h=location.hash.slice(1);if(!pages.some(p=>p[0]===h))h='accueil';
+  for(const [id] of pages)$(id).hidden=id!==h;
+  for(const a of $('nav').querySelectorAll('a'))a.dataset.id===h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+  window.scrollTo(0,0);};
+addEventListener('hashchange',show);show();
+
+const notes=[[60,40,-8],[430,30,7],[40,300,6],[450,290,-6],[250,350,-3],[470,160,4]];
+$('scene').innerHTML=`
+<defs><linearGradient id="pn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f7cf0"/><stop offset="1" stop-color="#0838a0"/></linearGradient></defs>
+<rect x="282" y="300" width="36" height="140" fill="#0a2a6e"/><rect x="290" y="300" width="8" height="140" fill="#2b5bc4" opacity=".6"/>
+<rect x="160" y="70" width="290" height="290" rx="28" fill="#000" opacity=".22" transform="translate(10 14)"/>
+<rect x="160" y="70" width="290" height="290" rx="28" fill="url(#pn)" stroke="#fff" stroke-width="10"/>
+<circle cx="305" cy="140" r="26" fill="#fff"/><rect x="282" y="186" width="46" height="132" rx="8" fill="#fff"/>
+${notes.map(([x,y,r])=>`<g transform="translate(${x} ${y}) rotate(${r} 45 45)"><rect width="90" height="90" fill="#000" opacity=".18" transform="translate(4 6)"/><rect width="90" height="90" fill="#ffd84d"/><rect width="90" height="14" fill="#f4c62e"/><rect x="12" y="30" width="62" height="5" fill="#8a7420"/><rect x="12" y="44" width="48" height="5" fill="#8a7420"/><rect x="12" y="58" width="56" height="5" fill="#8a7420"/></g>`).join('')}`;
+}
+</script>
+</body>
+</html>
